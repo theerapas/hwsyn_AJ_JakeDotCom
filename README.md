@@ -8,9 +8,11 @@ This repository includes the completed project's **640 × 480 baseline** and **1
 
 Developed by **AJ.JakeDotCom** for Hardware Synthesis Lab I at Chulalongkorn University, this project demonstrates RTL design, peripheral interfacing, memory budgeting, system integration, and simulation-based verification.
 
-![Baseline architecture of the OV7670-to-VGA pipeline, including its three clock domains](docs/assets/video-pipeline.svg)
+![Six filter modes on one illustrated landscape and color strip. Switches 000 through 101 select normal, grayscale, invert, red, green and blue.](docs/assets/filter-guide.png)
 
-*Baseline pipeline. The extra-credit version adds a 108 MHz display clock and a bilinear scaler, described below.*
+*Illustrated switch guide using a synthetic RGB444 scene. Each panel applies the [Verilog filter](baseline/source/top_ov7670_fifo_vga.v) formula to the same pixels. The three digits read left to right as SW4, SW3, SW2.*
+
+For live camera output, turn off SW0, SW1 and SW5. Try switching from `000` to `001` for grayscale or `010` for inversion. [All controls](#controls) · [Filter test results](#filter-waveform-and-expected-values)
 
 | At a glance | Implementation in this repository |
 | --- | --- |
@@ -71,6 +73,19 @@ Each version is built separately because its modules use the same names. The his
 ## Architecture and design decisions
 
 ### Clock domains and data flow
+
+![Baseline architecture of the OV7670-to-VGA pipeline, including its three clock domains](docs/assets/video-pipeline.svg)
+
+*Baseline pipeline. The extra-credit version adds a 108 MHz display clock and a bilinear scaler, described below.*
+
+<details>
+<summary>View the detailed camera-to-VGA block diagram</summary>
+
+[![Detailed module connections for camera configuration, pixel capture, frame storage and VGA output](docs/assets/rtl-block-diagram.png)](docs/assets/rtl-block-diagram.png)
+
+*From page 3 of the project report. Select the diagram to view it at full resolution.*
+
+</details>
 
 The baseline design has three clock domains: the **100 MHz board clock** for camera configuration, the camera's **PCLK** for capture, and a divided **25 MHz clock** for VGA timing and framebuffer reads. The 25 MHz clock also supplies the camera's XCLK input.
 
